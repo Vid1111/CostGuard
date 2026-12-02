@@ -149,7 +149,8 @@ docker run --rm --env-file .env -v "$(pwd)/reports:/app/reports" costguard
 ```
 
 The AWS keys are passed in from `.env` at run time and are never copied
-into the image. The report lands in `./reports` on your machine. To run
+into the image. The report lands in `./reports` on your machine (on Windows
+PowerShell, use `-v "${PWD}/reports:/app/reports"`). To run
 the tests in the container:
 
 ```bash
