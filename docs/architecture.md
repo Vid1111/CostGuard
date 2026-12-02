@@ -209,3 +209,10 @@ collector never guesses a memory percentage it can't actually compute.
 - **Testing at scale:** `tests/test_main.py` runs a 12-database fleet
   through the whole pipeline, with every expected dollar figure worked
   out by hand.
+- **Size ladder alignment:** `recommendations/instance_sizes.py` tracks
+  the same `db.t3`, `db.m5`, and `db.r5` classes as `aws_connector/pricing.py`
+  and `metrics/instance_memory.py`, ensuring every candidate downgrade can
+  be both projected and priced.
+- **Offline demos:** `src/report/demo.py` (12-database sample report) and
+  `demo.py` (interactive walkthrough with mock fallback) run the real
+  analysis and recommendation engines without requiring live AWS access.
