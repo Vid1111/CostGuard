@@ -209,6 +209,25 @@ python experiments/policy_comparison.py results/policy.json
 Timings depend on the machine; the API counts and the policy results
 are deterministic.
 
+## Project structure
+
+```text
+CostGuard/
+├── src/
+│   ├── aws_connector/      # AWS session setup, RDS discovery, static pricing
+│   ├── metrics/            # CloudWatch metric collection & RAM lookup table
+│   ├── analysis/           # Over-sizing rules & data coverage checks
+│   ├── recommendations/    # Same-family size ladders, projection & risk levels
+│   ├── report/             # Self-contained Jinja2 HTML report & sample demo
+│   └── main.py             # CLI entry point
+├── tests/                  # Automated pytest suite (mocked via moto)
+├── experiments/            # Reproducible benchmark & policy comparison scripts
+├── docs/                   # Architecture doc and diagrams
+├── demo.py                 # Interactive CLI demo (real AWS or mock mode)
+├── SETUP.md                # Step-by-step installation and IAM setup guide
+└── Dockerfile              # Container build & run configuration
+```
+
 ## Team
 
 | Area                         | Owner    |
