@@ -104,6 +104,13 @@ Builds `reports/costguard-demo.html` from 12 dummy databases. The
 numbers go through the real analysis and recommendation code, so it
 shows exactly what the tool produces. Use `--output` to choose the path.
 
+For a step-by-step interactive terminal walkthrough (with optional live
+AWS credentials or offline mock data), you can also run:
+
+```bash
+python demo.py
+```
+
 ## 7. Docker
 
 ```bash
@@ -122,3 +129,13 @@ For the "works on a real account" and "5+ databases" checks:
 2. Leave them running about 7 days so CloudWatch has enough history.
 3. Run `python -m src.main` and keep the report.
 4. **Delete the databases afterwards**, since they cost money while running.
+
+## 9. Troubleshooting
+
+- **`No module named 'src'`:** Run commands from the repository root
+  (`CostGuard/`) using `python -m src.main` instead of running files inside
+  `src/` directly.
+- **No databases listed in AWS:** Check that `AWS_DEFAULT_REGION` in `.env`
+  matches the region where your RDS instances are hosted.
+- **Permission denied from AWS:** Confirm the IAM user has both
+  `rds:DescribeDBInstances` and `cloudwatch:GetMetricStatistics` attached.
