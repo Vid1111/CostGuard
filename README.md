@@ -45,6 +45,7 @@ Full instructions, including the IAM permissions to grant, are in [SETUP.md](SET
 | `python -m src.main --output my-report.html` | Choose where the report is written |
 | `python -m src.main --no-report` | Terminal summary only |
 | `python -m src.report.demo` | Sample report from 12 dummy databases, **no AWS account needed** |
+| `python demo.py` | Interactive CLI walkthrough (supports live AWS or offline demo mode) |
 | `python -m pytest tests/ -v` | Run all the tests (no AWS account needed) |
 
 ## Example
