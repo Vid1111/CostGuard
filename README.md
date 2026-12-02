@@ -92,8 +92,8 @@ opened offline or printed. It contains:
 - **All databases:** every database's usage and verdict
 - **How decisions were made:** the thresholds, read straight from the code so the report can't disagree with it
 
-Run `python -m src.report.demo` to see one built from 12 sample
-databases (7 recommendations, $2,071.74/month).
+Run `python -m src.report.demo` (or `python -m src.report.demo --output demo.html`)
+to see one built from 12 sample databases (7 recommendations, $2,071.74/month).
 
 ## How decisions are made
 
@@ -169,8 +169,9 @@ docker run --rm --entrypoint python costguard -m pytest tests/ -q
 - **14-day window:** monthly or quarterly peaks outside the window
   aren't seen.
 - **Same-family only:** no cross-family moves (e.g. r5 → m5) in V1.
-- **Supported instance types:** db.t3, db.r5 and db.m5 sizes. Other
-  types are listed but not priced or recommended.
+- **Supported instance types:** `db.t3` (`micro`, `small`, `medium`, `large`),
+  `db.m5` (`large`, `xlarge`, `2xlarge`), and `db.r5` (`large`, `xlarge`,
+  `2xlarge`, `4xlarge`). Other types are listed but not priced or recommended.
 
 ## Tests
 
